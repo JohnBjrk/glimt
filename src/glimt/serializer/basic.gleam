@@ -1,8 +1,8 @@
-import gleam/option.{type Option, None, Some}
 import gleam/dynamic.{type Dynamic}
-import gleam/string.{inspect}
 import gleam/erlang.{format}
 import gleam/erlang/process.{type Pid}
+import gleam/option.{type Option, None, Some}
+import gleam/string.{inspect}
 import glimt/log_message.{
   type LogLevel, type LogMessage, ALL, DEBUG, ERROR, FATAL, INFO, LogMessage,
   NONE, TRACE, WARNING, level_string,

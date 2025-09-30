@@ -1,14 +1,14 @@
-import gleam/result
-import glimt/erlang_logger/level.{type Level}
-import glimt/erlang_logger/common.{a}
-import gleam/option.{type Option, None, Some}
 import gleam/dict
 import gleam/dynamic.{
   type DecodeError, type Dynamic, dynamic, element, field, int, string,
   unsafe_coerce,
 }
-import gleam/erlang/process.{type Pid}
 import gleam/erlang/atom
+import gleam/erlang/process.{type Pid}
+import gleam/option.{type Option, None, Some}
+import gleam/result
+import glimt/erlang_logger/common.{a}
+import glimt/erlang_logger/level.{type Level}
 
 /// Gleam representation of an erlang log event
 pub type LogEvent {

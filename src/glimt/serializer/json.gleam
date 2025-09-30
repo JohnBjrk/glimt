@@ -1,10 +1,10 @@
-import gleam/option.{None, Some}
 import gleam/erlang.{format}
-import gleam/list
-import gleam/string as str
 import gleam/json.{type Json, nullable, object, string}
-import glimt/serializer.{type Serializer}
+import gleam/list
+import gleam/option.{None, Some}
+import gleam/string as str
 import glimt/log_message.{type LogMessage, level_string}
+import glimt/serializer.{type Serializer}
 
 pub type JsonSerializerBuilder(data, context, result_type) =
   fn(LogMessage(data, context, result_type)) -> List(#(String, Json))

@@ -1,11 +1,11 @@
-import gleam/list.{append, map}
-import gleam/option.{Some}
 import gleam/dynamic.{type Dynamic}
 import gleam/json.{int, object, string}
-import glimt/erlang_logger/log_event.{Message, Report, decode_log_event}
+import gleam/list.{append, map}
+import gleam/option.{Some}
 import glimt/erlang_logger/common.{
   a, built_in_format, format_dynamic, set_handler_config, time_to_string,
 }
+import glimt/erlang_logger/log_event.{Message, Report, decode_log_event}
 
 /// Set `json_formatter` for erlang logger [handler](https://www.erlang.org/doc/apps/kernel/logger_chapter.html#handlers)
 /// with `handler_id`
@@ -37,7 +37,7 @@ pub fn format(log_event: Dynamic, config: Dynamic) {
         Report(report: report, ..) ->
           report
           |> map(fn(entry) {
-            let assert #(key, value) = entry
+            let #(key, value) = entry
             #(format_dynamic(key), string(format_dynamic(value)))
           })
       }
