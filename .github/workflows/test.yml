@@ -10,11 +10,14 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        otp-version: ["27.3", "28.1"]
     steps:
       - uses: actions/checkout@v3.0.0
       - uses: erlef/setup-beam@v1.15.0
         with:
-          otp-version: "26.1.2"
+          otp-version: ${{ matrix.otp-version }}
           gleam-version: "1.0.0"
           rebar3-version: "3"
       - run: gleam format --check src test
