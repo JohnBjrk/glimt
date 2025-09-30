@@ -40,7 +40,7 @@ pub type LoggerInstance(data, context) {
   Actor(
     name: Option(String),
     level_min_value: Int,
-    Subject(LogMessage(data, context, Dynamic)),
+    subject: Subject(LogMessage(data, context, Dynamic)),
   )
 }
 

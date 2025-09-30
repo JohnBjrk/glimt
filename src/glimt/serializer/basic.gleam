@@ -66,7 +66,7 @@ pub fn basic_serializer_with_style(
   style: Style(LogLevel),
   log_message: LogMessage(data, context, Dynamic),
 ) {
-  let assert LogMessage(
+  let LogMessage(
     time: time,
     name: name,
     pid: pid,
