@@ -1,17 +1,17 @@
-import gleam/dynamic.{type Dynamic, from}
-import gleam/list.{append, map}
 import gleam/dict.{type Dict}
-import gleam/string.{inspect}
+import gleam/dynamic.{type Dynamic, from}
+import gleam/erlang/atom.{type Atom}
+import gleam/list.{append, map}
 import gleam/option.{type Option, Some}
-import glimt/log_message.{
-  type LogLevel, type LogMessage, ALL, DEBUG, ERROR, FATAL, INFO, LogMessage,
-  NONE, TRACE, WARNING,
-}
+import gleam/string.{inspect}
+import glimt/erlang_logger/common.{a}
 import glimt/erlang_logger/level.{
   type Level, Critical, Debug, Info, Notice, Warning,
 }
-import glimt/erlang_logger/common.{a}
-import gleam/erlang/atom.{type Atom}
+import glimt/log_message.{
+  type LogLevel, type LogMessage, ALL, DEBUG, ERROR, FATAL, INFO, NONE, TRACE,
+  WARNING,
+}
 
 /// Dispatcher that send the `LogMessage` to the erlang built-in logger
 /// Logs the message as a string
@@ -58,7 +58,7 @@ fn as_report_list(data: Option(List(#(String, String)))) {
     Some(data) ->
       data
       |> map(fn(entry) {
-        let assert #(key, value) = entry
+        let #(key, value) = entry
         #(a(key), from(value))
       })
     _ -> []

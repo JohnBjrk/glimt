@@ -1,5 +1,6 @@
 import showtime
 import showtime/tests/should
+
 // import glimt.{
 //   Direct, append_instance, debug, error, fatal, info, level, log_with_data, new,
 //   new_stdout, start_instance, trace, warning, with_context, with_time_provider,
@@ -13,15 +14,17 @@ import showtime/tests/should
 // import glimt/dispatcher/stdout.{dispatcher}
 import glimt/erlang_logger/common.{a}
 import glimt/erlang_logger/level.{Notice}
+
 // import glimt/erlang_logger/logger.{logger_dispatch, logger_report_dispatch}
 import glimt/erlang_logger/basic_formatter
+
 // import glimt/erlang_logger/json_formatter
 // import gleam/io
+import demo.{examples}
 import gleam/dict
-import gleam/string
 import gleam/dynamic
 import gleam/erlang/charlist.{type Charlist}
-import demo.{examples}
+import gleam/string
 
 pub fn main() {
   showtime.main()

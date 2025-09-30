@@ -1,22 +1,22 @@
-import gleam/option.{None}
 import gleam/erlang/process
-import gleam/json as gjson
 import gleam/http.{method_to_string}
 import gleam/http/request.{type Request, set_path}
+import gleam/json as gjson
+import gleam/option.{None}
 import glimt.{
   Direct, append_instance, debug, error, fatal, info, level, log_with_data, new,
   new_stdout, start_instance, trace, warning, with_context, with_time_provider,
 }
+import glimt/dispatcher/stdout.{dispatcher}
+import glimt/erlang_logger/basic_formatter
+import glimt/erlang_logger/json_formatter
+import glimt/erlang_logger/logger.{logger_dispatch, logger_report_dispatch}
 import glimt/log_message.{ALL, INFO, TRACE, level_value}
 import glimt/serializer/basic.{basic_serializer}
 import glimt/serializer/json.{
   add_context, add_data, add_standard_log_message, build, builder,
   new_json_serializer,
 }
-import glimt/dispatcher/stdout.{dispatcher}
-import glimt/erlang_logger/logger.{logger_dispatch, logger_report_dispatch}
-import glimt/erlang_logger/basic_formatter
-import glimt/erlang_logger/json_formatter
 
 type Data {
   Data(user_id: String, trace_id: String)

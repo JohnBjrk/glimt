@@ -1,8 +1,8 @@
-import gleam/option.{type Option, None, Some}
 import gleam/dynamic.{type Dynamic}
-import gleam/string.{inspect}
 import gleam/erlang.{format}
 import gleam/erlang/process.{type Pid}
+import gleam/option.{type Option, None, Some}
+import gleam/string.{inspect}
 import glimt/log_message.{
   type LogLevel, type LogMessage, ALL, DEBUG, ERROR, FATAL, INFO, LogMessage,
   NONE, TRACE, WARNING, level_string,
@@ -66,7 +66,7 @@ pub fn basic_serializer_with_style(
   style: Style(LogLevel),
   log_message: LogMessage(data, context, Dynamic),
 ) {
-  let assert LogMessage(
+  let LogMessage(
     time: time,
     name: name,
     pid: pid,

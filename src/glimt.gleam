@@ -1,16 +1,16 @@
-import gleam/option.{type Option, None, Some}
-import gleam/result
+import birl.{now, to_iso8601}
 import gleam/dynamic.{type Dynamic, from}
 import gleam/erlang/process.{type Subject, self}
-import gleam/otp/actor
 import gleam/list.{each}
-import birl.{now, to_iso8601}
+import gleam/option.{type Option, None, Some}
+import gleam/otp/actor
+import gleam/result
+import glimt/dispatcher/stdout.{dispatcher}
 import glimt/log_message.{
   type LogLevel, type LogMessage, ALL, DEBUG, ERROR, FATAL, INFO, LogMessage,
   TRACE, WARNING, level_value,
 }
 import glimt/serializer/basic.{basic_serializer}
-import glimt/dispatcher/stdout.{dispatcher}
 
 /// Logger that can be use for logging of a `LogMessage` with possible additional `data`
 /// to one or more `LoggerInstance`
@@ -40,7 +40,7 @@ pub type LoggerInstance(data, context) {
   Actor(
     name: Option(String),
     level_min_value: Int,
-    Subject(LogMessage(data, context, Dynamic)),
+    subject: Subject(LogMessage(data, context, Dynamic)),
   )
 }
 
@@ -324,8 +324,9 @@ fn dispatch_log(
           Direct(instance_name, level_min_value, dispatch)
             if level_value >= level_min_value
           -> dispatch(LogMessage(..log_message, instance_name: instance_name))
-          Actor(instance_name, level_min_value, subject) if level_value
-            >= level_min_value ->
+          Actor(instance_name, level_min_value, subject)
+            if level_value >= level_min_value
+          ->
             subject
             |> process.send(
               LogMessage(..log_message, instance_name: instance_name),

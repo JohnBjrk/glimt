@@ -1,9 +1,9 @@
-import gleam/list
-import gleam/string.{join}
 import gleam/dynamic.{type Dynamic}
-import gleam/option.{type Option, None, Some}
 import gleam/erlang
 import gleam/erlang/process.{type Pid}
+import gleam/list
+import gleam/option.{type Option, None, Some}
+import gleam/string.{join}
 import glimt/erlang_logger/common.{
   a, built_in_format, format_dynamic, set_handler_config, time_to_string,
 }
@@ -81,7 +81,7 @@ fn format_report(report: List(#(Dynamic, Dynamic))) {
   let report_content =
     report
     |> list.map(fn(entry) {
-      let assert #(key, value) = entry
+      let #(key, value) = entry
       format_dynamic(key) <> " => " <> format_dynamic(value)
     })
     |> join(", ")
